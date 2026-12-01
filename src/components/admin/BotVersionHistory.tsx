@@ -32,6 +32,7 @@ const REASON_LABEL: Record<string, string> = {
   edit: "Заменена при редакция",
   restore: "Заменена при връщане на версия",
   script: "Заменена от скрипт",
+  "model-choice": "Заменена при смяна на езиковия модел",
 };
 
 function formatDate(iso: string) {

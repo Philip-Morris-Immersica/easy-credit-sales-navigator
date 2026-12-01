@@ -2,7 +2,7 @@ import { auth } from "@/auth";
 import { NextResponse } from "next/server";
 
 // Auth pages — logged-in users get bounced back to the homepage.
-const AUTH_PAGES = ["/login", "/register", "/forgot-password", "/reset-password"];
+const AUTH_PAGES = ["/login", "/register"];
 
 export const proxy = auth((req) => {
   const { pathname } = req.nextUrl;

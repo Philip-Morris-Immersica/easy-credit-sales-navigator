@@ -5,7 +5,7 @@ import { and, desc, eq, notInArray } from "drizzle-orm";
 /** Колко версии пазим на бот. */
 export const MAX_BOT_VERSIONS = 10;
 
-export type VersionReason = "initial" | "edit" | "restore" | "script";
+export type VersionReason = "initial" | "edit" | "restore" | "script" | "model-choice";
 
 /** Полетата на бота, които се версионират (и се възстановяват). */
 const SNAPSHOT_FIELDS = [
