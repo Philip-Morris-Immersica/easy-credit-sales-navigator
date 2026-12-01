@@ -79,10 +79,10 @@ export function VideoModal({ videoUrl, label = "Видео" }: VideoModalProps) 
           {/* Wrapper that goes fullscreen on demand */}
           <div
             ref={containerRef}
-            className="relative flex h-full w-full flex-col bg-black"
+            className="absolute inset-0 flex flex-col bg-black"
           >
             {/* Top control bar */}
-            <div className="absolute top-0 inset-x-0 h-12 bg-black z-40 flex items-center justify-between px-4">
+            <div className="h-12 shrink-0 bg-black flex items-center justify-between px-4">
               <div className="flex items-center gap-2 min-w-0">
                 <Video className="h-4 w-4 text-primary shrink-0" />
                 <span className="text-sm font-medium text-white/80 truncate">{label}</span>
@@ -108,10 +108,10 @@ export function VideoModal({ videoUrl, label = "Видео" }: VideoModalProps) 
               </div>
             </div>
 
-            {/* Под лентата с бутоните; видеото се вписва без изрязване */}
+            {/* Заема остатъка под лентата; видеото се вписва без изрязване, контролите остават видими */}
             <video
               src={videoUrl}
-              className="mt-12 h-[calc(100%-3rem)] w-full object-contain"
+              className="min-h-0 w-full flex-1 object-contain"
               controls
               autoPlay
               playsInline

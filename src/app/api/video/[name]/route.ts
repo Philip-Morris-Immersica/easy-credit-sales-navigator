@@ -1,4 +1,4 @@
-import { get } from "@vercel/blob";
+import { issueSignedToken, presignUrl } from "@vercel/blob";
 import { auth } from "@/auth";
 import { isUserActive } from "@/lib/auth-helpers";
 
@@ -6,8 +6,9 @@ export const runtime = "nodejs";
 
 /**
  * Видеата към сценариите за среща. Пазят се в частно хранилище на Vercel Blob
- * (Франкфурт) и се отдават само на влезли потребители — без Google Drive и без
- * бисквитки на трети лица. Заявките с Range се препращат, за да работи превъртането.
+ * (Франкфурт) — без Google Drive и без бисквитки на трети лица. Само влязъл и
+ * активен потребител получава пренасочване към подписан адрес, валиден 2 часа;
+ * браузърът тегли видеото директно от CDN-а (с превъртане), не през функцията.
  */
 const VIDEOS = new Set([
   "scene-1-nov-klient.mp4",
@@ -15,11 +16,10 @@ const VIDEOS = new Set([
   "scene-3-refinans.mp4",
 ]);
 
-/** Заглавки от хранилището, които браузърът ползва за видео. */
-const PASS_HEADERS = ["content-type", "content-length", "content-range", "accept-ranges", "etag", "last-modified"];
+const VALID_MS = 2 * 60 * 60 * 1000;
 
 export async function GET(
-  req: Request,
+  _req: Request,
   { params }: { params: Promise<{ name: string }> }
 ) {
   const session = await auth();
@@ -30,22 +30,16 @@ export async function GET(
   const { name } = await params;
   if (!VIDEOS.has(name)) return new Response("Not found", { status: 404 });
 
-  const range = req.headers.get("range");
-  const result = await get(`videos/${name}`, {
-    access: "private",
-    headers: range ? { range } : undefined,
+  const pathname = `videos/${name}`;
+  const token = await issueSignedToken({
+    pathname,
+    operations: ["get"],
+    validUntil: Date.now() + VALID_MS,
   });
-  if (!result || result.statusCode !== 200) return new Response("Not found", { status: 404 });
+  const { presignedUrl } = await presignUrl(token, { operation: "get", pathname, access: "private" });
 
-  const headers = new Headers({ "cache-control": "private, max-age=3600" });
-  for (const h of PASS_HEADERS) {
-    const v = result.headers.get(h);
-    if (v) headers.set(h, v);
-  }
-  if (!headers.has("accept-ranges")) headers.set("accept-ranges", "bytes");
-
-  return new Response(result.stream, {
-    status: headers.has("content-range") ? 206 : 200,
-    headers,
+  return new Response(null, {
+    status: 302,
+    headers: { location: presignedUrl, "cache-control": "private, no-store" },
   });
 }
