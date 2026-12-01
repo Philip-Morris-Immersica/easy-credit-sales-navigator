@@ -15,19 +15,11 @@ interface VideoModalProps {
   label?: string;
 }
 
-/** Build the Google Drive preview embed URL from any share/view/preview link */
-function toEmbedUrl(url: string): string {
-  const match = url.match(/\/file\/d\/([^/?]+)/);
-  if (match) return `https://drive.google.com/file/d/${match[1]}/preview?autoplay=1`;
-  if (!url.includes("/")) return `https://drive.google.com/file/d/${url}/preview?autoplay=1`;
-  return url;
-}
-
+/** videoUrl е адрес на /api/video/… — видеото се отдава от нашия сървър (Vercel Blob), не от Google. */
 export function VideoModal({ videoUrl, label = "Видео" }: VideoModalProps) {
   const [open, setOpen] = React.useState(false);
   const [isFullscreen, setIsFullscreen] = React.useState(false);
   const containerRef = React.useRef<HTMLDivElement>(null);
-  const embedUrl = toEmbedUrl(videoUrl);
 
   // Sync our state with browser fullscreen changes (e.g. user presses Escape)
   React.useEffect(() => {
@@ -89,7 +81,7 @@ export function VideoModal({ videoUrl, label = "Видео" }: VideoModalProps) 
             ref={containerRef}
             className="relative flex h-full w-full flex-col bg-black"
           >
-            {/* Top control bar — also masks Google's Вход / Изтегляне buttons */}
+            {/* Top control bar */}
             <div className="absolute top-0 inset-x-0 h-12 bg-black z-40 flex items-center justify-between px-4">
               <div className="flex items-center gap-2 min-w-0">
                 <Video className="h-4 w-4 text-primary shrink-0" />
@@ -116,12 +108,15 @@ export function VideoModal({ videoUrl, label = "Видео" }: VideoModalProps) 
               </div>
             </div>
 
-            {/* Video fills the whole modal; Google player letterboxes itself */}
-            <iframe
-              src={embedUrl}
-              className="h-full w-full"
-              allow="autoplay; fullscreen"
-              allowFullScreen
+            {/* Под лентата с бутоните; видеото се вписва без изрязване */}
+            <video
+              src={videoUrl}
+              className="mt-12 h-[calc(100%-3rem)] w-full object-contain"
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+              controlsList="nodownload"
               title={label}
             />
           </div>

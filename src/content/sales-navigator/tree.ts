@@ -1535,7 +1535,7 @@ const meetingScenarios: NavNode = {
             ]},
             { type: "note", text: "Какво да не правиш: да говориш хаотично; да влизаш в спор; да създаваш усещане за натиск." },
         ]},
-        { type: "actions", botKey: "meeting-scenario-new", videoUrl: "https://drive.google.com/file/d/10Muy8wj7eSY5P7cB_B0WlNx-dLxBwWHZ/view", persona: {
+        { type: "actions", botKey: "meeting-scenario-new", videoUrl: "/api/video/scene-1-nov-klient.mp4", persona: {
             name: "Ива Иванова",
             contactType: "Среща в офис след онлайн кандидатстване. Реактивен контакт. Ива е нов клиент: подала е онлайн заявка за кредит и посещава офиса след предварителна уговорка със служител, за да научи условията на място.",
             relationship: "Нов клиент",
@@ -1618,7 +1618,7 @@ const meetingScenarios: NavNode = {
             ]},
             { type: "note", text: "Какво да не правиш: да приемаш лоялността за даденост; да не признаеш предишен опит; да обещаваш условия, които не можеш да гарантираш." },
         ]},
-        { type: "actions", botKey: "meeting-scenario-existing-new", videoUrl: "https://drive.google.com/file/d/1Tkfou1P4EYt3fy35kQ6ZB5XBrcSI88sQ/view", persona: {
+        { type: "actions", botKey: "meeting-scenario-existing-new", videoUrl: "/api/video/scene-2-poreden-kredit.mp4", persona: {
             name: "Стоян Василев Илиев",
             contactType: "Среща в офис по инициатива на клиента. Реактивен контакт. Дългогодишен VIP клиент с непостоянна платежна история, който търси заем за бизнес нужда и очаква приоритетно обслужване.",
             relationship: "Лоялен VIP клиент",
@@ -1710,7 +1710,7 @@ const meetingScenarios: NavNode = {
             ]},
             { type: "note", text: "Какво да не правиш: да говориш само за сума; да представяш общи твърдения без сравнение; да оставиш клиента сам да си прави изводите." },
         ]},
-        { type: "actions", botKey: "meeting-scenario-refinance", videoUrl: "https://drive.google.com/file/d/1j0lW1vu0XOSjs8ayZ4B_Te45T1p8siZe/view", persona: {
+        { type: "actions", botKey: "meeting-scenario-refinance", videoUrl: "/api/video/scene-3-refinans.mp4", persona: {
             name: "Блажка Димитрова Шушкова",
             contactType: "Среща в офис — рефинансиране. Реактивен контакт. Блажка е настоящ ВИП клиент и идва на предварително уговорена среща със своя кредитен консултант във връзка с пореден кредит.",
             relationship: "Лоялен VIP клиент",
