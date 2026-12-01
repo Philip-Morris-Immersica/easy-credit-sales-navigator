@@ -19,6 +19,7 @@ import {
   DollarSign,
   LineChart,
   Drama,
+  Cpu,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +38,7 @@ const navItems: NavItem[] = [
   { label: "Разходи", href: "/admin/expenses", icon: DollarSign },
   { label: "Анализи", href: "/admin/analytics", icon: LineChart },
   { label: "Репорти", href: "/admin/reports", icon: BarChart2 },
+  { label: "Езиков модел", href: "/admin/model", icon: Cpu },
   { label: "Ботове", href: "/admin/bots", icon: Bot, itOnly: true },
   { label: "База знания", href: "/admin/kb", icon: Database },
   { label: "Обучение (tree.ts)", href: "/admin/tree", icon: FileCode, itOnly: true },
